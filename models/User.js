@@ -34,7 +34,7 @@ const userSchema = new mongoose.Schema(
     },
     phoneNumber: {
       type: String,
-      match: [/^\d{10}$/, "Please provide a valid 10-digit phone number"],
+      match: [/^(\d{10}|\+\d{7,15})$/, "Please provide a valid phone number"],
     },
     dob: {
       type: Date,

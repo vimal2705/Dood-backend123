@@ -10,6 +10,9 @@ const ChallengeSession = require("../models/ChallengeSession");
 const ProductivityPreference = require("../models/ProductivityPreference");
 const ProductivityInsight = require("../models/ProductivityInsight");
 const Reel = require("../models/Reel");
+const FeedLike = require("../models/FeedLike");
+const FeedComment = require("../models/FeedComment");
+const Quote = require("../models/Quote");
 const { deleteByUrls } = require("../utils/r2");
 const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
@@ -111,7 +114,23 @@ exports.deleteAccount = async (req, res) => {
     await deleteDreamImages(dreams.map((dream) => dream.image));
 
     const reels = await Reel.find({ userId }).select("url");
+    const reelIds = reels.map((reel) => String(reel._id));
     await deleteByUrls(reels.map((reel) => reel.url));
+    if (reelIds.length) {
+      await Promise.all([
+        FeedLike.deleteMany({ targetType: "reel", targetId: { $in: reelIds } }),
+        FeedComment.deleteMany({ targetType: "reel", targetId: { $in: reelIds } }),
+      ]);
+    }
+
+    const quotes = await Quote.find({ userId }).select("_id");
+    const quoteIds = quotes.map((quote) => String(quote._id));
+    if (quoteIds.length) {
+      await Promise.all([
+        FeedLike.deleteMany({ targetType: "quote", targetId: { $in: quoteIds } }),
+        FeedComment.deleteMany({ targetType: "quote", targetId: { $in: quoteIds } }),
+      ]);
+    }
 
     await Promise.all([
       Dream.deleteMany({ userId }),
@@ -125,6 +144,9 @@ exports.deleteAccount = async (req, res) => {
       ProductivityPreference.deleteMany({ userId }),
       ProductivityInsight.deleteMany({ userId }),
       Reel.deleteMany({ userId }),
+      Quote.deleteMany({ userId }),
+      FeedLike.deleteMany({ userId }),
+      FeedComment.deleteMany({ userId }),
       AppEvent.deleteMany({ userId }),
     ]);
 

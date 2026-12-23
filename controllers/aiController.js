@@ -263,7 +263,7 @@ ${JSON.stringify({
   targetDate: dream.targetDate,
 })}
 
-A dream is what they pay for (time, money, effort) to achieve. Do not celebrate it with no action. Each action must be a short result they can control. To-dos are daily productivity only. Challenge if it is vague or too big for the next 48 hours. Prefer 2-4 actions and a few dated to-dos. Do not overload today if missed to-dos already exist.
+A dream is what they invest in (time, money, effort) to achieve. Do not celebrate it with no action. Each action must be a short result they can control. To-dos are daily productivity only. Challenge if it is vague or too big for the next 48 hours. Prefer 2-4 actions and a few dated to-dos. Do not overload today if missed to-dos already exist.
 
 ${JSON_ONLY_SUFFIX}
 
@@ -412,7 +412,7 @@ exports.classifyIdea = async (req, res) => {
     const context = await buildUserContext(req.user.id);
     const payload = `${formatContextForPrompt(context)}
 
-Classify this Brain idea. Is it a dream (long-term achievement they would pay for, with no plan yet), an action (a short result they can control), a to-do (daily productivity), a note, or noise?
+Classify this Brain idea. Is it a dream (long-term achievement they would invest in, with no plan yet), an action (a short result they can control), a to-do (daily productivity), a note, or noise?
 
 Idea:
 ${JSON.stringify({

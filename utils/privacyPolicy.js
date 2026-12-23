@@ -3,11 +3,11 @@ const PRIVACY_UPDATED = '24 October 2026';
 const PRIVACY_SECTIONS = [
   {
     title: 'Who we are',
-    body: 'Dood is a personal planner made by Jarvis. It helps you name a dream you will pay for, add an action that produces a result, and do today’s to-dos. This policy explains what Dood collects and why.',
+    body: 'Dood is a personal planner made by Jarvis. It helps you name a dream you will invest in, add an action that produces a result, and do today’s to-dos. This policy explains what Dood collects and why.',
   },
   {
     title: 'What we collect',
-    body: 'When you create an account we collect your name, email, username, date of birth, password (stored hashed), idols you pick, and optional intent (exam, business, sport, home, or money). Phone number is optional. While you use Dood we store the content you add: dreams and dream photos, actions, to-dos, ideas, notes, money entries, focus and challenge sessions, reels, evening notes, and notification preferences. We also store a technical account id and product events such as app opens, sign-ins, and feature use so we can run and fix Dood. We also store a short crash note if the app fails.',
+    body: 'When you create an account we collect your name, email, username, date of birth, password (stored hashed), idols you pick, and optional intent (exam, business, sport, home, or money). Phone number is optional. While you use Dood we store the content you add: dreams and dream photos, actions, to-dos, ideas, notes, money entries, focus and challenge sessions, reels, quotes and thoughts, likes and comments on Motivate, evening notes, and notification preferences. We also store a technical account id and product events such as app opens, sign-ins, and feature use so we can run and fix Dood. We also store a short crash note if the app fails.',
   },
   {
     title: 'What we do not collect',
@@ -123,7 +123,7 @@ const supportHtml = () => {
   <p>In the app: Profile → Delete account. Enter your password. This permanently removes your account, dreams, actions, to-dos, Brain, money notes, and photos. It cannot be undone. You can also email us and ask us to delete the account for you.</p>
 
   <h2>What Dood is</h2>
-  <p>A dream is what you pay for to achieve. An action gives you a result. To-dos are for today’s productivity. Dood is a personal planner, not a team tool, bank, or sleep journal.</p>
+  <p>A dream is what you invest in to achieve. An action gives you a result. To-dos are for today’s productivity. Dood is a personal planner, not a team tool, bank, or sleep journal.</p>
 
   <h2>Privacy</h2>
   <p>Read how we use your data: <a href="${policy}">Privacy Policy</a>.</p>

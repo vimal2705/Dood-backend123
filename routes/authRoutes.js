@@ -30,8 +30,8 @@ const signupValidation = [
   }),
   body("phoneNumber")
     .optional({ values: "falsy" })
-    .matches(/^\d{10}$/)
-    .withMessage("Phone number must be 10 digits"),
+    .matches(/^(\d{10}|\+\d{7,15})$/)
+    .withMessage("Phone number must be 10 digits or an international +<code> number"),
   body("dob", "Date of birth is required").isISO8601(),
 ];
 
@@ -82,9 +82,9 @@ router.put(
       .optional({ values: "null" })
       .custom(value => {
         const phone = String(value ?? "").trim();
-        return phone === "" || /^\d{10}$/.test(phone);
+        return phone === "" || /^(\d{10}|\+\d{7,15})$/.test(phone);
       })
-      .withMessage("Phone number must be 10 digits"),
+      .withMessage("Phone number must be 10 digits or an international +<code> number"),
     body("intent").optional(),
   ],
   updateProfile,

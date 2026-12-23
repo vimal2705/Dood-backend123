@@ -17,6 +17,15 @@ const taskSchema = new mongoose.Schema(
       ref: 'Dream',
       default: null,
     },
+    routineId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Routine',
+      default: null,
+    },
+    routineOn: {
+      type: Date,
+      default: null,
+    },
     title: {
       type: String,
       required: [true, 'Please provide a task title'],
@@ -94,6 +103,13 @@ taskSchema.index({ userId: 1, actionId: 1 });
 taskSchema.index({ userId: 1, dreamId: 1 });
 taskSchema.index({ userId: 1, isCompleted: 1 });
 taskSchema.index({ dueDate: 1 });
+taskSchema.index(
+  { userId: 1, routineId: 1, routineOn: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { routineId: { $type: 'objectId' } },
+  },
+);
 
 // Populate related data when fetching tasks
 taskSchema.pre(/^find/, function (next) {

@@ -24,9 +24,9 @@ const fallbackBio = (dreams) => {
     .map((dream) => clamp(dream.title, 60))
     .filter(Boolean)
     .slice(0, 2);
-  if (!titles.length) return "Name one dream you will pay for.";
-  if (titles.length === 1) return `Paying for ${titles[0]}.`;
-  return `Paying for ${titles[0]} and ${titles[1]}.`;
+  if (!titles.length) return "Name one dream you will invest in.";
+  if (titles.length === 1) return `Investing in ${titles[0]}.`;
+  return `Investing in ${titles[0]} and ${titles[1]}.`;
 };
 
 const writeBio = async (user, dreams) => {

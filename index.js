@@ -19,7 +19,10 @@ const focusRoutes = require("./routes/focusRoutes");
 const challengeRoutes = require("./routes/challengeRoutes");
 const appConfigRoutes = require("./routes/appConfigRoutes");
 const reelRoutes = require("./routes/reelRoutes");
+const quoteRoutes = require("./routes/quoteRoutes");
+const feedRoutes = require("./routes/feedRoutes");
 const analyticsRoutes = require("./routes/analyticsRoutes");
+const routineRoutes = require("./routes/routineRoutes");
 
 // Initialize app
 const app = express();
@@ -98,7 +101,10 @@ app.use("/api/focus-sessions", focusRoutes);
 app.use("/api/challenges", challengeRoutes);
 app.use("/api/app-config", appConfigRoutes);
 app.use("/api/reels", reelRoutes);
+app.use("/api/quotes", quoteRoutes);
+app.use("/api/feed", feedRoutes);
 app.use("/api/analytics", analyticsLimiter, analyticsRoutes);
+app.use("/api/routines", routineRoutes);
 
 const { privacyHtml, supportHtml } = require("./utils/privacyPolicy");
 app.get(["/privacy", "/privacy-policy"], (_req, res) => {

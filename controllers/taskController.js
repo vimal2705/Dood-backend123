@@ -5,6 +5,7 @@ const Note = require('../models/Note');
 const { validationResult } = require('express-validator');
 const { asId, syncDreamProgress } = require('../utils/dreamProgress');
 const { recordEvent } = require('../utils/analytics');
+const { materializeRoutines } = require('../utils/materializeRoutines');
 
 const startOfDay = (date = new Date()) => {
   const next = new Date(date);
@@ -119,6 +120,7 @@ exports.createTask = async (req, res) => {
 exports.getAllTasks = async (req, res) => {
   try {
     await carryOverMissedTasks(req.user.id);
+    await materializeRoutines(req.user.id, req.query.tzOffsetMinutes);
     const { isCompleted, priority, actionId, dreamId, sortBy } = req.query;
 
     // Build filter object

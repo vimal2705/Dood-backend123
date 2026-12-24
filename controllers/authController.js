@@ -13,6 +13,7 @@ const Reel = require("../models/Reel");
 const FeedLike = require("../models/FeedLike");
 const FeedComment = require("../models/FeedComment");
 const Quote = require("../models/Quote");
+const Feedback = require("../models/Feedback");
 const { deleteByUrls } = require("../utils/r2");
 const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
@@ -145,6 +146,7 @@ exports.deleteAccount = async (req, res) => {
       ProductivityInsight.deleteMany({ userId }),
       Reel.deleteMany({ userId }),
       Quote.deleteMany({ userId }),
+      Feedback.deleteMany({ userId }),
       FeedLike.deleteMany({ userId }),
       FeedComment.deleteMany({ userId }),
       AppEvent.deleteMany({ userId }),

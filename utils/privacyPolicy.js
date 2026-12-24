@@ -1,4 +1,4 @@
-const PRIVACY_UPDATED = '24 October 2026';
+const PRIVACY_UPDATED = '24 December 2026';
 
 const PRIVACY_SECTIONS = [
   {
@@ -7,7 +7,7 @@ const PRIVACY_SECTIONS = [
   },
   {
     title: 'What we collect',
-    body: 'When you create an account we collect your name, email, username, date of birth, password (stored hashed), idols you pick, and optional intent (exam, business, sport, home, or money). Phone number is optional. While you use Dood we store the content you add: dreams and dream photos, actions, to-dos, ideas, notes, money entries, focus and challenge sessions, reels, quotes and thoughts, likes and comments on Motivate, evening notes, and notification preferences. We also store a technical account id and product events such as app opens, sign-ins, and feature use so we can run and fix Dood. We also store a short crash note if the app fails.',
+    body: 'When you create an account we collect your name, email, username, date of birth, password (stored hashed), idols you pick, and optional intent (exam, business, sport, home, or money). Phone number is optional. While you use Dood we store the content you add: dreams and dream photos, actions, to-dos, ideas, notes, money entries, focus and challenge sessions, reels, quotes and thoughts, likes and comments on Motivate, feature suggestions you send from Profile, evening notes, and notification preferences. We also store a technical account id and product events such as app opens, sign-ins, and feature use so we can run and fix Dood. We also store a short crash note if the app fails.',
   },
   {
     title: 'What we do not collect',
@@ -15,7 +15,7 @@ const PRIVACY_SECTIONS = [
   },
   {
     title: 'How we use it',
-    body: 'We use your account details to sign you in, reset your password by email, and show your profile. We use your Dood content to run the app: Home, Dreams, Brain, Calendar, Money, the coach, and local reminders. If you ask the coach for a plan, relevant parts of your Dood data are sent to our AI provider (currently Groq) only to produce that reply. Dream photos are stored with our file host (Cloudflare R2) so they can be shown in the app.',
+    body: 'We use your account details to sign you in, reset your password by email, and show your profile. We use your Dood content to run the app: Home, Dreams, Brain, Calendar, Money, the coach, and local reminders. We use feature suggestions to decide what to build next. If you ask the coach for a plan, relevant parts of your Dood data are sent to our AI provider (currently Groq) only to produce that reply. Dream photos are stored with our file host (Cloudflare R2) so they can be shown in the app.',
   },
   {
     title: 'Legal bases',

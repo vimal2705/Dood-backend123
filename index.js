@@ -1,4 +1,5 @@
 require("dotenv").config();
+const path = require("path");
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
@@ -21,6 +22,7 @@ const appConfigRoutes = require("./routes/appConfigRoutes");
 const reelRoutes = require("./routes/reelRoutes");
 const quoteRoutes = require("./routes/quoteRoutes");
 const feedRoutes = require("./routes/feedRoutes");
+const feedbackRoutes = require("./routes/feedbackRoutes");
 const analyticsRoutes = require("./routes/analyticsRoutes");
 const routineRoutes = require("./routes/routineRoutes");
 
@@ -65,6 +67,7 @@ const aiLimiter = rateLimit({
 
 // Middleware
 app.use(helmet());
+app.use(express.static(path.join(__dirname, "public")));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(
@@ -103,6 +106,7 @@ app.use("/api/app-config", appConfigRoutes);
 app.use("/api/reels", reelRoutes);
 app.use("/api/quotes", quoteRoutes);
 app.use("/api/feed", feedRoutes);
+app.use("/api/feedback", feedbackRoutes);
 app.use("/api/analytics", analyticsLimiter, analyticsRoutes);
 app.use("/api/routines", routineRoutes);
 
@@ -116,9 +120,8 @@ app.get(["/support", "/help"], (_req, res) => {
   res.status(200).send(supportHtml());
 });
 
-// Health check route
-app.get("/", (req, res) => {
-  res.json({ message: "Welcome to Dood Backend API" });
+app.get("/", (_req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
 app.get("/health", (_req, res) => {

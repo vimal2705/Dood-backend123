@@ -4,10 +4,36 @@ const Task = require('../models/Task');
 const Idea = require('../models/Idea');
 const Note = require('../models/Note');
 const MoneyEntry = require('../models/MoneyEntry');
+const FeedLike = require('../models/FeedLike');
 const { validationResult } = require('express-validator');
 const { sanitizePoints } = require('../utils/points');
 const { syncAllDreamProgress, syncDreamProgress } = require('../utils/dreamProgress');
 const { recordEvent } = require('../utils/analytics');
+const { statsFor, keyOf } = require('../utils/feedStats');
+
+const MAX_PUBLIC = 40;
+
+const readVisibility = (value, fallback = 'private') => {
+  const next = String(value || '').trim().toLowerCase();
+  if (next === 'public' || next === 'private') return next;
+  return fallback;
+};
+
+const publicCard = (dream, viewerId, stats = {}) => {
+  const user = dream.userId && typeof dream.userId === 'object' ? dream.userId : null;
+  const ownerId = user?._id || dream.userId;
+  return {
+    id: String(dream._id),
+    title: dream.title,
+    image: dream.image || null,
+    authorName: user?.name || '',
+    authorUsername: user?.username || '',
+    mine: String(ownerId) === String(viewerId),
+    createdAt: dream.createdAt,
+    likeCount: stats.likeCount || 0,
+    liked: Boolean(stats.liked),
+  };
+};
 
 // @desc    Create a new dream
 // @route   POST /api/dreams
@@ -19,7 +45,7 @@ exports.createDream = async (req, res) => {
       return res.status(400).json({ success: false, errors: errors.array() });
     }
 
-    const { title, subTitle, description, image, priority, type, status, targetDate, targetAmount, points } = req.body;
+    const { title, subTitle, description, image, priority, type, status, targetDate, targetAmount, points, visibility } = req.body;
 
     // Check if priority is "top" and user already has a "top" dream
     if (priority === 'top') {
@@ -47,6 +73,7 @@ exports.createDream = async (req, res) => {
           ? Number(targetAmount)
           : null,
       points: sanitizePoints(points) || [],
+      visibility: readVisibility(visibility),
     });
 
     await dream.save();
@@ -150,7 +177,7 @@ exports.getDreamById = async (req, res) => {
 // @access  Private
 exports.updateDream = async (req, res) => {
   try {
-    const { title, subTitle, description, image, priority, type, status, targetDate, progress, targetAmount, points } = req.body;
+    const { title, subTitle, description, image, priority, type, status, targetDate, progress, targetAmount, points, visibility } = req.body;
 
     // Find dream
     let dream = await Dream.findOne({
@@ -192,6 +219,7 @@ exports.updateDream = async (req, res) => {
     }
     if (progress !== undefined) dream.progress = progress;
     if (points !== undefined) dream.points = sanitizePoints(points) || [];
+    if (visibility !== undefined) dream.visibility = readVisibility(visibility, dream.visibility || 'private');
 
     await dream.save();
 
@@ -250,6 +278,7 @@ exports.deleteDream = async (req, res) => {
         { userId: req.user.id, dreamId: dream._id },
         { $set: { dreamId: null } },
       ),
+      FeedLike.deleteMany({ targetType: 'dream', targetId: String(dream._id) }),
     ]);
 
     res.status(200).json({
@@ -260,6 +289,34 @@ exports.deleteDream = async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+// @desc    List public dream cards for Motivate
+// @route   GET /api/dreams/public
+// @access  Private
+exports.listPublicDreams = async (req, res) => {
+  try {
+    const dreams = await Dream.find({ visibility: 'public' })
+      .populate('userId', 'name username')
+      .sort({ createdAt: -1 })
+      .limit(MAX_PUBLIC)
+      .select('title image userId createdAt visibility');
+
+    const stats = await statsFor(
+      dreams.map((dream) => ({ targetType: 'dream', targetId: String(dream._id) })),
+      req.user.id,
+    );
+
+    return res.status(200).json({
+      success: true,
+      dreams: dreams.map((dream) =>
+        publicCard(dream, req.user.id, stats[keyOf('dream', String(dream._id))] || {}),
+      ),
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ success: false, message: 'Could not load public dreams' });
   }
 };
 

@@ -112,7 +112,11 @@ exports.deleteAccount = async (req, res) => {
 
     const userId = user._id;
     const dreams = await Dream.find({ userId }).select("image");
+    const dreamIds = dreams.map((dream) => String(dream._id));
     await deleteDreamImages(dreams.map((dream) => dream.image));
+    if (dreamIds.length) {
+      await FeedLike.deleteMany({ targetType: "dream", targetId: { $in: dreamIds } });
+    }
 
     const reels = await Reel.find({ userId }).select("url");
     const reelIds = reels.map((reel) => String(reel._id));

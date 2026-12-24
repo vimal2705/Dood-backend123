@@ -10,7 +10,7 @@ const feedLikeSchema = new mongoose.Schema(
     },
     targetType: {
       type: String,
-      enum: ["reel", "quote"],
+      enum: ["reel", "quote", "dream"],
       required: true,
     },
     targetId: {

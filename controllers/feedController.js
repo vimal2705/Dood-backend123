@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const Reel = require("../models/Reel");
 const Quote = require("../models/Quote");
+const Dream = require("../models/Dream");
 const FeedLike = require("../models/FeedLike");
 const FeedComment = require("../models/FeedComment");
 const { isQuoteId } = require("../utils/motivateQuotes");
@@ -23,6 +24,12 @@ const parseTarget = async (type, id) => {
     const reel = await Reel.findById(targetId).select("_id");
     if (!reel) return null;
     return { targetType, targetId: String(reel._id) };
+  }
+  if (targetType === "dream") {
+    if (!mongoose.Types.ObjectId.isValid(targetId)) return null;
+    const dream = await Dream.findOne({ _id: targetId, visibility: "public" }).select("_id");
+    if (!dream) return null;
+    return { targetType, targetId: String(dream._id) };
   }
   return null;
 };
@@ -111,6 +118,9 @@ exports.toggleLike = async (req, res) => {
 
 exports.listComments = async (req, res) => {
   try {
+    if (String(req.params.type || "") === "dream") {
+      return res.status(400).json({ success: false, message: "Dreams take likes only" });
+    }
     const target = await parseTarget(req.params.type, req.params.id);
     if (!target) {
       return res.status(404).json({ success: false, message: "Post not found" });
@@ -136,6 +146,9 @@ exports.listComments = async (req, res) => {
 
 exports.createComment = async (req, res) => {
   try {
+    if (String(req.params.type || "") === "dream") {
+      return res.status(400).json({ success: false, message: "Dreams take likes only" });
+    }
     const target = await parseTarget(req.params.type, req.params.id);
     if (!target) {
       return res.status(404).json({ success: false, message: "Post not found" });

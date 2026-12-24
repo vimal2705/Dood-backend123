@@ -72,6 +72,12 @@ const dreamSchema = new mongoose.Schema(
       default: null,
       min: 0,
     },
+    visibility: {
+      type: String,
+      enum: ['private', 'public'],
+      default: 'private',
+      index: true,
+    },
   },
   { timestamps: true }
 );
@@ -80,6 +86,7 @@ const dreamSchema = new mongoose.Schema(
 dreamSchema.index({ userId: 1, priority: 1 });
 dreamSchema.index({ userId: 1, type: 1 });
 dreamSchema.index({ userId: 1, status: 1 });
+dreamSchema.index({ visibility: 1, createdAt: -1 });
 
 // Middleware to ensure only one "top" priority dream per user
 dreamSchema.pre('save', async function (next) {

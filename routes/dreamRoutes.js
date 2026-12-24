@@ -9,6 +9,7 @@ const {
   deleteDream,
   getDreamStats,
   updateDreamProgress,
+  listPublicDreams,
 } = require('../controllers/dreamController');
 const auth = require('../middleware/auth');
 
@@ -27,6 +28,9 @@ const createDreamValidation = [
   body('progress', 'Progress must be between 0 and 100').optional().isInt({ min: 0, max: 100 }),
   body('image', 'Image must be a URL').optional({ values: 'falsy' }).isString(),
   body('points', 'Points must be an array of strings').optional().isArray({ max: 12 }),
+  body('visibility', 'Visibility must be private or public')
+    .optional()
+    .isIn(['private', 'public']),
 ];
 
 const updateDreamValidation = [
@@ -44,6 +48,9 @@ const updateDreamValidation = [
   body('progress', 'Progress must be between 0 and 100').optional().isInt({ min: 0, max: 100 }),
   body('image', 'Image must be a URL').optional({ values: 'falsy' }).isString(),
   body('points', 'Points must be an array of strings').optional().isArray({ max: 12 }),
+  body('visibility', 'Visibility must be private or public')
+    .optional()
+    .isIn(['private', 'public']),
 ];
 
 const progressValidation = [
@@ -57,6 +64,7 @@ router.use(auth);
 router.post('/', createDreamValidation, createDream);
 router.get('/', getAllDreams);
 router.get('/stats/summary', getDreamStats);
+router.get('/public', listPublicDreams);
 router.get('/:id', getDreamById);
 router.put('/:id', updateDreamValidation, updateDream);
 router.delete('/:id', deleteDream);

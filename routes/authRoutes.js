@@ -11,6 +11,7 @@ const {
   resetPassword,
   verifyOtpAndReset,
   getMe,
+  getPublicProfile,
   getMeWithToken,
   updateProfile,
   changePassword,
@@ -73,6 +74,7 @@ router.post(
   verifyOtpAndReset,
 );
 router.get("/me", auth, getMe);
+router.get("/users/:username", auth, getPublicProfile);
 router.put(
   "/me",
   auth,

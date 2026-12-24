@@ -14,6 +14,7 @@ const FeedLike = require("../models/FeedLike");
 const FeedComment = require("../models/FeedComment");
 const Quote = require("../models/Quote");
 const Feedback = require("../models/Feedback");
+const { statsFor, keyOf } = require("../utils/feedStats");
 const { deleteByUrls } = require("../utils/r2");
 const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
@@ -537,6 +538,63 @@ exports.verifyOtpAndReset = async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+// @desc    Public profile for another signed-in user
+// @route   GET /api/auth/users/:username
+// @access  Private
+exports.getPublicProfile = async (req, res) => {
+  try {
+    const username = String(req.params.username || "")
+      .trim()
+      .replace(/^@/, "");
+    if (!username) {
+      return res.status(400).json({ success: false, message: "Username is required" });
+    }
+
+    const user = await User.findOne({
+      username: new RegExp(`^${username.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i"),
+    }).select("name username intent idols createdAt");
+
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found" });
+    }
+
+    const dreams = await Dream.find({ userId: user._id, visibility: "public" })
+      .sort({ createdAt: -1 })
+      .limit(40)
+      .select("title image createdAt");
+
+    const stats = await statsFor(
+      dreams.map((dream) => ({ targetType: "dream", targetId: String(dream._id) })),
+      req.user.id,
+    );
+
+    return res.status(200).json({
+      success: true,
+      user: {
+        name: user.name,
+        username: user.username,
+        intent: user.intent || "",
+        idols: user.idols || [],
+        createdAt: user.createdAt,
+        mine: String(user._id) === String(req.user.id),
+      },
+      dreams: dreams.map((dream) => {
+        const dreamStats = stats[keyOf("dream", String(dream._id))] || {};
+        return {
+          id: String(dream._id),
+          title: dream.title,
+          image: dream.image || null,
+          likeCount: dreamStats.likeCount || 0,
+          liked: Boolean(dreamStats.liked),
+        };
+      }),
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ success: false, message: "Could not load profile" });
   }
 };
 

@@ -12,6 +12,7 @@ const {
   verifyOtpAndReset,
   getMe,
   getPublicProfile,
+  toggleFollow,
   getMeWithToken,
   updateProfile,
   changePassword,
@@ -75,6 +76,7 @@ router.post(
 );
 router.get("/me", auth, getMe);
 router.get("/users/:username", auth, getPublicProfile);
+router.post("/users/:username/follow", auth, toggleFollow);
 router.put(
   "/me",
   auth,

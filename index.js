@@ -65,9 +65,32 @@ const aiLimiter = rateLimit({
   message: { success: false, message: "Mentor is busy. Try again in a few minutes." },
 });
 
+const {
+  googleVerificationMeta,
+  robotsTxt,
+  sitemapXml,
+  schemaJson,
+} = require("./utils/siteSeo");
+const schemaHash = require("crypto")
+  .createHash("sha256")
+  .update(schemaJson())
+  .digest("base64");
+
 // Middleware
-app.use(helmet());
-app.use(express.static(path.join(__dirname, "public")));
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        ...helmet.contentSecurityPolicy.getDefaultDirectives(),
+        "script-src": ["'self'", `'sha256-${schemaHash}'`],
+        "style-src": ["'self'", "https:", "'unsafe-inline'"],
+        "font-src": ["'self'", "https:", "data:"],
+        "img-src": ["'self'", "data:"],
+      },
+    },
+  }),
+);
+app.use(express.static(path.join(__dirname, "public"), { index: false }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(
@@ -111,6 +134,29 @@ app.use("/api/analytics", analyticsLimiter, analyticsRoutes);
 app.use("/api/routines", routineRoutes);
 
 const { privacyHtml, supportHtml } = require("./utils/privacyPolicy");
+
+app.get("/robots.txt", (_req, res) => {
+  res.set("Content-Type", "text/plain; charset=utf-8");
+  res.status(200).send(robotsTxt());
+});
+app.get("/sitemap.xml", (_req, res) => {
+  res.set("Content-Type", "application/xml; charset=utf-8");
+  res.status(200).send(sitemapXml());
+});
+app.get("/dood-schema.json", (_req, res) => {
+  res.set("Content-Type", "application/ld+json; charset=utf-8");
+  res.status(200).send(schemaJson());
+});
+app.get(/^\/(google[a-zA-Z0-9_-]+\.html)$/, (req, res) => {
+  const expected = String(process.env.GOOGLE_SITE_VERIFICATION_FILE || "").trim();
+  const fileName = String(req.params[0] || "");
+  if (!expected || fileName !== expected) {
+    return res.status(404).send("Not found");
+  }
+  res.set("Content-Type", "text/html; charset=utf-8");
+  return res.status(200).send(`google-site-verification: ${fileName}`);
+});
+
 app.get(["/privacy", "/privacy-policy"], (_req, res) => {
   res.set("Content-Type", "text/html; charset=utf-8");
   res.status(200).send(privacyHtml());
@@ -121,7 +167,16 @@ app.get(["/support", "/help"], (_req, res) => {
 });
 
 app.get("/", (_req, res) => {
-  res.sendFile(path.join(__dirname, "public", "index.html"));
+  const file = path.join(__dirname, "public", "index.html");
+  const html = require("fs").readFileSync(file, "utf8");
+  const meta = googleVerificationMeta();
+  const withMeta = meta ? html.replace("</title>", `</title>\n  ${meta}`) : html;
+  const withSchema = withMeta.replace(
+    "</head>",
+    `  <script type="application/ld+json">${schemaJson()}</script>\n</head>`,
+  );
+  res.set("Content-Type", "text/html; charset=utf-8");
+  res.status(200).send(withSchema);
 });
 
 app.get("/health", (_req, res) => {

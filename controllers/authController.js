@@ -12,6 +12,7 @@ const ProductivityInsight = require("../models/ProductivityInsight");
 const Reel = require("../models/Reel");
 const FeedLike = require("../models/FeedLike");
 const FeedComment = require("../models/FeedComment");
+const Follow = require("../models/Follow");
 const Quote = require("../models/Quote");
 const Feedback = require("../models/Feedback");
 const { statsFor, keyOf } = require("../utils/feedStats");
@@ -154,6 +155,7 @@ exports.deleteAccount = async (req, res) => {
       Feedback.deleteMany({ userId }),
       FeedLike.deleteMany({ userId }),
       FeedComment.deleteMany({ userId }),
+      Follow.deleteMany({ $or: [{ followerId: userId }, { followingId: userId }] }),
       AppEvent.deleteMany({ userId }),
     ]);
 
@@ -541,21 +543,42 @@ exports.verifyOtpAndReset = async (req, res) => {
   }
 };
 
+const usernameQuery = (raw) => {
+  const username = String(raw || "")
+    .trim()
+    .replace(/^@/, "");
+  if (!username) return null;
+  return {
+    username: new RegExp(`^${username.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i"),
+  };
+};
+
+const followStatsFor = async (userId, viewerId) => {
+  const [followerCount, followingCount, existing] = await Promise.all([
+    Follow.countDocuments({ followingId: userId }),
+    Follow.countDocuments({ followerId: userId }),
+    viewerId && String(viewerId) !== String(userId)
+      ? Follow.findOne({ followerId: viewerId, followingId: userId }).select("_id")
+      : null,
+  ]);
+  return {
+    followerCount,
+    followingCount,
+    following: Boolean(existing),
+  };
+};
+
 // @desc    Public profile for another signed-in user
 // @route   GET /api/auth/users/:username
 // @access  Private
 exports.getPublicProfile = async (req, res) => {
   try {
-    const username = String(req.params.username || "")
-      .trim()
-      .replace(/^@/, "");
-    if (!username) {
+    const query = usernameQuery(req.params.username);
+    if (!query) {
       return res.status(400).json({ success: false, message: "Username is required" });
     }
 
-    const user = await User.findOne({
-      username: new RegExp(`^${username.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i"),
-    }).select("name username intent idols createdAt");
+    const user = await User.findOne(query).select("name username intent idols createdAt");
 
     if (!user) {
       return res.status(404).json({ success: false, message: "User not found" });
@@ -566,10 +589,13 @@ exports.getPublicProfile = async (req, res) => {
       .limit(40)
       .select("title image createdAt");
 
-    const stats = await statsFor(
-      dreams.map((dream) => ({ targetType: "dream", targetId: String(dream._id) })),
-      req.user.id,
-    );
+    const [stats, follow] = await Promise.all([
+      statsFor(
+        dreams.map((dream) => ({ targetType: "dream", targetId: String(dream._id) })),
+        req.user.id,
+      ),
+      followStatsFor(user._id, req.user.id),
+    ]);
 
     return res.status(200).json({
       success: true,
@@ -580,6 +606,9 @@ exports.getPublicProfile = async (req, res) => {
         idols: user.idols || [],
         createdAt: user.createdAt,
         mine: String(user._id) === String(req.user.id),
+        followerCount: follow.followerCount,
+        followingCount: follow.followingCount,
+        following: follow.following,
       },
       dreams: dreams.map((dream) => {
         const dreamStats = stats[keyOf("dream", String(dream._id))] || {};
@@ -595,6 +624,55 @@ exports.getPublicProfile = async (req, res) => {
   } catch (error) {
     console.error(error);
     return res.status(500).json({ success: false, message: "Could not load profile" });
+  }
+};
+
+// @desc    Follow or unfollow another user
+// @route   POST /api/auth/users/:username/follow
+// @access  Private
+exports.toggleFollow = async (req, res) => {
+  try {
+    const query = usernameQuery(req.params.username);
+    if (!query) {
+      return res.status(400).json({ success: false, message: "Username is required" });
+    }
+
+    const user = await User.findOne(query).select("_id username");
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found" });
+    }
+    if (String(user._id) === String(req.user.id)) {
+      return res.status(400).json({ success: false, message: "You cannot follow yourself" });
+    }
+
+    const existing = await Follow.findOne({
+      followerId: req.user.id,
+      followingId: user._id,
+    });
+
+    if (existing) {
+      await existing.deleteOne();
+    } else {
+      try {
+        await Follow.create({
+          followerId: req.user.id,
+          followingId: user._id,
+        });
+      } catch (error) {
+        if (error?.code !== 11000) throw error;
+      }
+    }
+
+    const follow = await followStatsFor(user._id, req.user.id);
+    return res.json({
+      success: true,
+      following: follow.following,
+      followerCount: follow.followerCount,
+      followingCount: follow.followingCount,
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ success: false, message: "Could not update follow" });
   }
 };
 

@@ -1,0 +1,21 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://dood.motivational.fun/#organization",
+      "name": "Dood",
+      "url": "https://dood.motivational.fun",
+      "logo": "https://dood.motivational.fun/logo.png",
+      "email": "jarvisnow27@gmail.com"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dood.motivational.fun/#website",
+      "name": "Dood",
+      "url": "https://dood.motivational.fun",
+      "publisher": { "@id": "https://dood.motivational.fun/#organization" },
+      "inLanguage": "en"
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+const { pageHead } = require('./siteSeo');
+
 const PRIVACY_UPDATED = '24 December 2026';
 
 const PRIVACY_SECTIONS = [
@@ -7,7 +9,7 @@ const PRIVACY_SECTIONS = [
   },
   {
     title: 'What we collect',
-    body: 'When you create an account we collect your name, email, username, date of birth, password (stored hashed), idols you pick, and optional intent (exam, business, sport, home, or money). Phone number is optional. While you use Dood we store the content you add: dreams and dream photos, including a public dream title and photo if you choose to share them, and a public profile with your name, username, intent, and idols, actions, to-dos, ideas, notes, money entries, focus and challenge sessions, reels, quotes and thoughts, likes and comments on Motivate, likes on public dreams, feature suggestions you send from Profile, evening notes, and notification preferences. We also store a technical account id and product events such as app opens, sign-ins, and feature use so we can run and fix Dood. We also store a short crash note if the app fails.',
+    body: 'When you create an account we collect your name, email, username, date of birth, password (stored hashed), idols you pick, and optional intent (exam, business, sport, home, or money). Phone number is optional. While you use Dood we store the content you add: dreams and dream photos, including a public dream title and photo if you choose to share them, and a public profile with your name, username, intent, and idols, actions, to-dos, ideas, notes, money entries, focus and challenge sessions, reels, quotes and thoughts, likes and comments on Motivate, likes on public dreams, who you follow, feature suggestions you send from Profile, evening notes, and notification preferences. We also store a technical account id and product events such as app opens, sign-ins, and feature use so we can run and fix Dood. We also store a short crash note if the app fails.',
   },
   {
     title: 'What we do not collect',
@@ -48,7 +50,7 @@ const privacyContact = () =>
 
 const privacyUrl = () =>
   String(
-    process.env.PRIVACY_POLICY_URL || 'https://api.motivational.fun/privacy',
+    process.env.PRIVACY_POLICY_URL || 'https://dood.motivational.fun/privacy',
   ).trim();
 
 const escapeHtml = value =>
@@ -58,7 +60,7 @@ const escapeHtml = value =>
     .replace(/>/g, '&gt;');
 
 const supportUrl = () =>
-  String(process.env.SUPPORT_URL || "https://api.motivational.fun/support").trim();
+  String(process.env.SUPPORT_URL || "https://dood.motivational.fun/support").trim();
 
 const pageCss = `body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; color: #0F0F10; line-height: 1.55; background: #FFF5EC; }
     h1 { font-size: 32px; letter-spacing: -0.4px; margin-bottom: 8px; }
@@ -77,9 +79,12 @@ const privacyHtml = () => {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dood Privacy Policy</title>
+${pageHead({
+    title: "Dood Privacy Policy",
+    description:
+      "How Dood collects, uses, and deletes account and planner data. Made by Jarvis.",
+    path: "/privacy",
+  })}
   <style>
     ${pageCss}
   </style>
@@ -102,9 +107,12 @@ const supportHtml = () => {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dood Support</title>
+${pageHead({
+    title: "Dood Support",
+    description:
+      "Help for the Dood app: sign in, password reset, account deletion, and contact.",
+    path: "/support",
+  })}
   <style>
     ${pageCss}
   </style>

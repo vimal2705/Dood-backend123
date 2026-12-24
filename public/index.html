@@ -5,181 +5,285 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Dood — Day One to One Day</title>
   <meta name="description" content="Dood is a personal planner. Name a dream you will invest in, take an action that gives a result, and finish today’s to-dos." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="author" content="Jarvis" />
+  <meta name="theme-color" content="#FFF5EC" />
+  <link rel="canonical" href="https://dood.motivational.fun/" />
+  <link rel="alternate" hreflang="en" href="https://dood.motivational.fun/" />
+  <link rel="alternate" hreflang="x-default" href="https://dood.motivational.fun/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dood" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Dood — Day One to One Day" />
+  <meta property="og:description" content="Dood is a personal planner. Name a dream you will invest in, take an action that gives a result, and finish today’s to-dos." />
+  <meta property="og:url" content="https://dood.motivational.fun/" />
+  <meta property="og:image" content="https://dood.motivational.fun/logo.png" />
+  <meta property="og:image:alt" content="Dood logo" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Dood — Day One to One Day" />
+  <meta name="twitter:description" content="Dood is a personal planner. Name a dream you will invest in, take an action that gives a result, and finish today’s to-dos." />
+  <meta name="twitter:image" content="https://dood.motivational.fun/logo.png" />
   <link rel="icon" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/landing.css" />
 </head>
 <body>
-  <div class="wrap">
-    <nav class="nav">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-nav>
+    <div class="wrap header-inner">
       <a class="brand" href="/">
-        <img src="/logo.png" alt="Dood logo" />
-        DO-OD
+        <img src="/logo.png" alt="Dood" width="40" height="40" />
+        <span>DO-OD</span>
       </a>
-      <div class="nav-links">
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Menu</span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" data-nav-menu>
         <a href="#purpose">Purpose</a>
-        <a href="#users">Who it’s for</a>
         <a href="#how">How it works</a>
+        <a href="#users">Who it’s for</a>
         <a href="#inside">Inside the app</a>
         <a href="/support">Support</a>
-        <a class="btn btn-primary" href="https://apps.apple.com/in/app/dood/id6762270916">Get the app</a>
-      </div>
-    </nav>
+        <a class="btn btn-primary" href="https://apps.apple.com/in/app/dood/id6762270916" rel="noopener noreferrer">Get the app</a>
+      </nav>
+    </div>
+  </header>
 
-    <header class="hero">
-      <div>
-        <p class="kicker">Personal planner</p>
-        <h1>Day One<br />to One Day.</h1>
-        <p class="lead">
-          Dood keeps three things apart: a dream you invest in, an action that gives a result, and today’s to-dos.
-          That is how a long goal becomes ordinary days.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://apps.apple.com/in/app/dood/id6762270916">Download on the App Store</a>
-          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.jarvis.dood">Get it on Google Play</a>
-        </div>
-      </div>
-      <aside class="hero-card">
-        <img src="/logo.png" alt="" />
-        <div>
-          <h2>Name one dream.<br />Give today one step.</h2>
-          <p>Open Dood, see what matters today, and keep the long work from turning into a pile of chores.</p>
-          <div class="pills">
-            <span class="pill">Dream</span>
-            <span class="pill">Action</span>
-            <span class="pill">To-do</span>
-            <span class="pill">Motivate</span>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Personal planner</p>
+          <h1>Day One<br /><em>to One Day.</em></h1>
+          <p class="lead">
+            Dood keeps three things apart: a dream you invest in, an action that gives a result, and today’s to-dos.
+            That is how a long goal becomes ordinary days.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://apps.apple.com/in/app/dood/id6762270916" rel="noopener noreferrer">Download on the App Store</a>
+            <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.jarvis.dood" rel="noopener noreferrer">Get it on Google Play</a>
           </div>
+          <ul class="hero-meta">
+            <li>One person</li>
+            <li>Dream · Action · To-do</li>
+            <li>Made by Jarvis</li>
+          </ul>
         </div>
-      </aside>
-    </header>
+
+        <aside class="device" aria-label="A sample day in Dood">
+          <div class="device-bar">
+            <span>Today</span>
+            <span class="device-date">Day One</span>
+          </div>
+          <p class="device-hello">Good morning</p>
+          <div class="device-dream">
+            <span class="chip">Dream</span>
+            <strong>Run a half marathon</strong>
+            <p>Invest in the long work, even before the plan is finished.</p>
+          </div>
+          <div class="device-action">
+            <span class="chip chip-ink">Action</span>
+            <strong>4 easy kilometres</strong>
+            <p>A short piece of work you can control.</p>
+          </div>
+          <div class="device-todos">
+            <span class="chip">To-do</span>
+            <button class="todo" type="button" data-todo aria-pressed="false">
+              <span class="todo-check" aria-hidden="true"></span>
+              Stretch for 10 minutes
+            </button>
+            <button class="todo" type="button" data-todo aria-pressed="false">
+              <span class="todo-check" aria-hidden="true"></span>
+              Pack running shoes
+            </button>
+            <button class="todo is-done" type="button" data-todo aria-pressed="true">
+              <span class="todo-check" aria-hidden="true"></span>
+              Fill the water bottle
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
 
     <section class="section" id="purpose">
-      <h2>Purpose</h2>
-      <p class="section-lead">Dood is a personal planner for one person. It helps you keep the long work and today’s work from collapsing into one messy list.</p>
-      <div class="grid-3">
-        <article class="card">
-          <div class="step">Purpose</div>
-          <h3>Invest in a dream</h3>
-          <p>Name the achievement you are willing to spend time, money, or effort on, even before the plan exists.</p>
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Purpose</p>
+          <h2>Keep the long work and today’s work from collapsing into one list.</h2>
+          <p class="section-lead">Dood is a personal planner for one person. It gives each kind of work its own job.</p>
+        </div>
+        <div class="purpose-grid">
+          <article class="purpose-card" data-reveal>
+            <span class="index">01</span>
+            <h3>Invest in a dream</h3>
+            <p>Name the achievement you are willing to spend time, money, or effort on, even before the plan exists.</p>
+          </article>
+          <article class="purpose-card" data-reveal>
+            <span class="index">02</span>
+            <h3>Produce a result</h3>
+            <p>Turn that dream into actions you can control, so progress is a finished result, not a wish.</p>
+          </article>
+          <article class="purpose-card" data-reveal>
+            <span class="index">03</span>
+            <h3>Finish today</h3>
+            <p>Keep to-dos short and dated. A missed day comes back, so one skip does not end the whole thing.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-ink" id="how">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">How it works</p>
+          <h2>Three jobs. Kept apart.</h2>
+          <p class="section-lead">If a dream is treated like a to-do, it feels impossible. If a to-do is treated like a dream, the day has no direction.</p>
+        </div>
+
+        <article class="layer" data-reveal>
+          <div class="layer-art">
+            <img src="/onboarding-1.png" alt="A person looking out a window at night, thinking about a long goal" />
+          </div>
+          <div class="layer-copy">
+            <p class="kicker">Dream</p>
+            <h3>Worth investing in</h3>
+            <p>A long-term achievement you will spend time, money, or effort on, even before you have a plan.</p>
+          </div>
         </article>
-        <article class="card">
-          <div class="step">Purpose</div>
-          <h3>Produce a result</h3>
-          <p>Turn that dream into actions you can control, so progress is a finished result, not a wish.</p>
+
+        <article class="layer layer-flip" data-reveal>
+          <div class="layer-art">
+            <img src="/onboarding-2.png" alt="A person working, then running, showing an action that produces a result" />
+          </div>
+          <div class="layer-copy">
+            <p class="kicker">Action</p>
+            <h3>Gives you a result</h3>
+            <p>A short piece of work you can control. Finish it, and something real has changed.</p>
+          </div>
         </article>
-        <article class="card">
-          <div class="step">Purpose</div>
-          <h3>Finish today</h3>
-          <p>Keep to-dos short and dated. A missed day comes back, so one skip does not end the whole thing.</p>
+
+        <article class="layer" data-reveal>
+          <div class="layer-art">
+            <img src="/onboarding-3.png" alt="A phone checklist with finished to-dos for the day" />
+          </div>
+          <div class="layer-copy">
+            <p class="kicker">To-do</p>
+            <h3>For today’s productivity</h3>
+            <p>A short list for the day. Check things off. Missed items come back instead of disappearing.</p>
+          </div>
         </article>
       </div>
     </section>
 
     <section class="section" id="users">
-      <h2>User base type</h2>
-      <p class="section-lead">Dood is for people with a long-term aim and a daily list. In the app, each person picks the area they are working on.</p>
-      <div class="grid-5">
-        <article class="card">
-          <div class="step">Exam</div>
-          <h3>Students</h3>
-          <p>Prepare for a test with a dream, a study action, and today’s revision list.</p>
-        </article>
-        <article class="card">
-          <div class="step">Business</div>
-          <h3>Builders</h3>
-          <p>Move a side project or first customer without mixing it into household chores.</p>
-        </article>
-        <article class="card">
-          <div class="step">Sport</div>
-          <h3>Athletes</h3>
-          <p>Train toward a race, a match, or a fitness goal with sessions you can actually finish.</p>
-        </article>
-        <article class="card">
-          <div class="step">Home</div>
-          <h3>Households</h3>
-          <p>Make the home feel finished: one dream, one action, and the chores that belong to today.</p>
-        </article>
-        <article class="card">
-          <div class="step">Money</div>
-          <h3>Savers</h3>
-          <p>Keep a money aim visible, and give today one money move instead of a vague worry.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="how">
-      <h2>Three jobs. Kept apart.</h2>
-      <p class="section-lead">If a dream is treated like a to-do, it feels impossible. If a to-do is treated like a dream, the day has no direction.</p>
-      <div class="grid-3">
-        <article class="card">
-          <img src="/onboarding-1.png" alt="" />
-          <div class="step">Dream</div>
-          <h3>Worth investing in</h3>
-          <p>A long-term achievement you will spend time, money, or effort on, even before you have a plan.</p>
-        </article>
-        <article class="card">
-          <img src="/onboarding-2.png" alt="" />
-          <div class="step">Action</div>
-          <h3>Gives you a result</h3>
-          <p>A short piece of work you can control. Finish it, and something real has changed.</p>
-        </article>
-        <article class="card">
-          <img src="/onboarding-3.png" alt="" />
-          <div class="step">To-do</div>
-          <h3>For today’s productivity</h3>
-          <p>A short list for the day. Check things off. Missed items come back instead of disappearing.</p>
-        </article>
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Who it’s for</p>
+          <h2>A long aim, and a daily list.</h2>
+          <p class="section-lead">In the app, each person picks the area they are working on.</p>
+        </div>
+        <div class="intent-grid">
+          <article class="intent-card" data-reveal>
+            <span class="chip">Exam</span>
+            <h3>Students</h3>
+            <p>Prepare for a test with a dream, a study action, and today’s revision list.</p>
+          </article>
+          <article class="intent-card" data-reveal>
+            <span class="chip">Business</span>
+            <h3>Builders</h3>
+            <p>Move a side project or first customer without mixing it into household chores.</p>
+          </article>
+          <article class="intent-card" data-reveal>
+            <span class="chip">Sport</span>
+            <h3>Athletes</h3>
+            <p>Train toward a race, a match, or a fitness goal with sessions you can actually finish.</p>
+          </article>
+          <article class="intent-card" data-reveal>
+            <span class="chip">Home</span>
+            <h3>Households</h3>
+            <p>Make the home feel finished: one dream, one action, and the chores that belong to today.</p>
+          </article>
+          <article class="intent-card" data-reveal>
+            <span class="chip">Money</span>
+            <h3>Savers</h3>
+            <p>Keep a money aim visible, and give today one money move instead of a vague worry.</p>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="section" id="inside">
-      <h2>What you open Dood for</h2>
-      <p class="section-lead">Home for the day. Dreams for the long work. Brain for ideas. Motivate when you need a push.</p>
-      <div class="grid-2">
-        <article class="card">
-          <div class="step">Home</div>
-          <h3>Today’s cockpit</h3>
-          <p>Morning note, due work, missed to-dos, and an evening shutdown after 6pm.</p>
-        </article>
-        <article class="card">
-          <div class="step">Dreams</div>
-          <h3>The long investment</h3>
-          <p>Track progress from finished actions and to-dos, not from a number you type in.</p>
-        </article>
-        <article class="card">
-          <div class="step">Brain</div>
-          <h3>Catch the idea</h3>
-          <p>Save ideas and notes, then turn the useful ones into a dream, action, or to-do.</p>
-        </article>
-        <article class="card">
-          <div class="step">Motivate</div>
-          <h3>A mixed feed</h3>
-          <p>Reels, quotes, and thoughts from people using Dood, with likes and comments.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="band">
-        <div>
-          <h2>Start from Day One.</h2>
-          <p>Made by Jarvis. One dream. One step. That is enough.</p>
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Inside the app</p>
+          <h2>What you open Dood for</h2>
+          <p class="section-lead">Home for the day. Dreams for the long work. Brain for ideas. Motivate when you need a push.</p>
         </div>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://apps.apple.com/in/app/dood/id6762270916">App Store</a>
-          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.jarvis.dood">Google Play</a>
+        <div class="bento">
+          <article class="bento-card bento-home" data-reveal>
+            <span class="chip">Home</span>
+            <h3>Today’s cockpit</h3>
+            <p>Morning note, due work, missed to-dos, and an evening shutdown after 6pm.</p>
+          </article>
+          <article class="bento-card" data-reveal>
+            <span class="chip">Dreams</span>
+            <h3>The long investment</h3>
+            <p>Track progress from finished actions and to-dos, not from a number you type in.</p>
+          </article>
+          <article class="bento-card" data-reveal>
+            <span class="chip">Brain</span>
+            <h3>Catch the idea</h3>
+            <p>Save ideas and notes, then turn the useful ones into a dream, action, or to-do.</p>
+          </article>
+          <article class="bento-card bento-motivate" data-reveal>
+            <span class="chip chip-light">Motivate</span>
+            <h3>A mixed feed</h3>
+            <p>Reels, quotes, and thoughts from people using Dood, with likes and comments.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <footer class="footer">
-      <span>Dood · Day One to One Day</span>
-      <span>
+    <section class="section close">
+      <div class="wrap">
+        <div class="band" data-reveal>
+          <img class="band-logo" src="/logo.png" alt="Dood" width="88" height="88" />
+          <div>
+            <h2>Start from Day One.</h2>
+            <p>Made by Jarvis. One dream. One step. That is enough.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://apps.apple.com/in/app/dood/id6762270916" rel="noopener noreferrer">App Store</a>
+            <a class="btn btn-ghost btn-ghost-light" href="https://play.google.com/store/apps/details?id=com.jarvis.dood" rel="noopener noreferrer">Google Play</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/">
+        <img src="/logo.png" alt="Dood" width="32" height="32" />
+        <span>DO-OD</span>
+      </a>
+      <span>Day One to One Day</span>
+      <span class="footer-links">
         <a href="/privacy">Privacy</a>
-        ·
         <a href="/support">Support</a>
       </span>
-    </footer>
-  </div>
+    </div>
+  </footer>
+
+  <script src="/landing.js"></script>
 </body>
 </html>

@@ -25,6 +25,7 @@ const feedRoutes = require("./routes/feedRoutes");
 const feedbackRoutes = require("./routes/feedbackRoutes");
 const analyticsRoutes = require("./routes/analyticsRoutes");
 const routineRoutes = require("./routes/routineRoutes");
+const earlyAccessRoutes = require("./routes/earlyAccessRoutes");
 
 // Initialize app
 const app = express();
@@ -132,6 +133,7 @@ app.use("/api/feed", feedRoutes);
 app.use("/api/feedback", feedbackRoutes);
 app.use("/api/analytics", analyticsLimiter, analyticsRoutes);
 app.use("/api/routines", routineRoutes);
+app.use("/api/early-access", earlyAccessRoutes);
 
 const { privacyHtml, supportHtml } = require("./utils/privacyPolicy");
 

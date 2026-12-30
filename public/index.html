@@ -69,8 +69,12 @@
             That is how a long goal becomes ordinary days.
           </p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://apps.apple.com/in/app/dood/id6762270916" rel="noopener noreferrer">Download on the App Store</a>
-            <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.jarvis.dood" rel="noopener noreferrer">Get it on Google Play</a>
+            <a class="store-badge" href="https://apps.apple.com/in/app/dood/id6762270916" rel="noopener noreferrer">
+              <img src="/app-store.svg" alt="Download on the App Store" width="150" height="50" />
+            </a>
+            <a class="store-badge store-badge-play" href="#early-access" data-early-open>
+              <img src="/google-play.png" alt="Request Google Play early access" width="168" height="65" />
+            </a>
           </div>
           <ul class="hero-meta">
             <li>One person</li>
@@ -262,8 +266,12 @@
             <p>Made by Jarvis. One dream. One step. That is enough.</p>
           </div>
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://apps.apple.com/in/app/dood/id6762270916" rel="noopener noreferrer">App Store</a>
-            <a class="btn btn-ghost btn-ghost-light" href="https://play.google.com/store/apps/details?id=com.jarvis.dood" rel="noopener noreferrer">Google Play</a>
+            <a class="store-badge" href="https://apps.apple.com/in/app/dood/id6762270916" rel="noopener noreferrer">
+              <img src="/app-store.svg" alt="Download on the App Store" width="150" height="50" />
+            </a>
+            <a class="store-badge store-badge-play" href="#early-access" data-early-open>
+              <img src="/google-play.png" alt="Request Google Play early access" width="168" height="65" />
+            </a>
           </div>
         </div>
       </div>
@@ -283,6 +291,32 @@
       </span>
     </div>
   </footer>
+
+  <div class="early-access" id="early-access" data-early-access hidden>
+    <div class="early-access-backdrop" data-early-close></div>
+    <div class="early-access-dialog" role="dialog" aria-modal="true" aria-labelledby="early-access-title">
+      <button class="early-access-close" type="button" data-early-close aria-label="Close early access form">Close</button>
+      <p class="kicker">Google Play</p>
+      <h2 id="early-access-title">Request early access</h2>
+      <p>Dood for Android is not on Google Play yet. Leave your email and we will invite you when early access opens.</p>
+      <form data-early-form>
+        <label>
+          Name
+          <input type="text" name="name" autocomplete="name" maxlength="80" />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" autocomplete="email" required maxlength="120" />
+        </label>
+        <label>
+          Android phone <span>(optional)</span>
+          <input type="text" name="device" maxlength="80" placeholder="Pixel, Samsung, OnePlus…" />
+        </label>
+        <button class="btn btn-primary" type="submit">Request early access</button>
+        <p class="early-access-status" data-early-status role="status"></p>
+      </form>
+    </div>
+  </div>
 
   <script src="/landing.js"></script>
 </body>

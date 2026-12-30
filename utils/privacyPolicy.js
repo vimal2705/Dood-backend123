@@ -46,7 +46,7 @@ const PRIVACY_SECTIONS = [
 ];
 
 const privacyContact = () =>
-  String(process.env.PRIVACY_CONTACT_EMAIL || 'jarvisnow27@gmail.com').trim();
+  String(process.env.PRIVACY_CONTACT_EMAIL || 'support@doodapp.io').trim();
 
 const privacyUrl = () =>
   String(

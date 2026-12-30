@@ -22,7 +22,7 @@ const schemaJson = () =>
         name: "Dood",
         url: SITE_URL,
         logo: `${SITE_URL}/logo.png`,
-        email: "jarvisnow27@gmail.com",
+        email: "support@doodapp.io",
         founder: {
           "@type": "Organization",
           name: "Jarvis",

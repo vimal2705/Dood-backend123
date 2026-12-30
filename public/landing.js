@@ -55,4 +55,64 @@
       button.setAttribute("aria-pressed", String(done));
     });
   });
+
+  const early = document.querySelector("[data-early-access]");
+  const earlyForm = document.querySelector("[data-early-form]");
+  const earlyStatus = document.querySelector("[data-early-status]");
+  let earlyOpener = null;
+
+  const setEarly = (open) => {
+    if (!early) return;
+    early.hidden = !open;
+    document.body.classList.toggle("early-open", open);
+    if (open) {
+      if (earlyStatus) earlyStatus.textContent = "";
+      early.querySelector("input[name='email']")?.focus();
+    } else {
+      earlyOpener?.focus();
+    }
+  };
+
+  document.querySelectorAll("[data-early-open]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      earlyOpener = link;
+      setEarly(true);
+    });
+  });
+
+  early?.querySelectorAll("[data-early-close]").forEach((control) => {
+    control.addEventListener("click", () => setEarly(false));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && early && !early.hidden) setEarly(false);
+  });
+
+  earlyForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const submit = earlyForm.querySelector("button[type='submit']");
+    const data = new FormData(earlyForm);
+    if (earlyStatus) earlyStatus.textContent = "";
+    submit.disabled = true;
+    try {
+      const response = await fetch("/api/early-access", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: String(data.get("name") || "").trim(),
+          email: String(data.get("email") || "").trim(),
+          device: String(data.get("device") || "").trim(),
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Could not send the request.");
+      earlyForm.reset();
+      if (earlyStatus) earlyStatus.textContent = "You are on the list. We will email you when Android early access opens.";
+    } catch (error) {
+      if (earlyStatus) earlyStatus.textContent = error.message || "Could not send the request.";
+    } finally {
+      submit.disabled = false;
+    }
+  });
 })();

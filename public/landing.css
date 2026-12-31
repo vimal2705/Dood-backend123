@@ -744,6 +744,22 @@ body.early-open {
   font-weight: 600;
 }
 
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.hero-meta a,
+.band a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .js [data-reveal] {
   opacity: 0;
   transform: translateY(18px);

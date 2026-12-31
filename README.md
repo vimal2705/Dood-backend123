@@ -15,9 +15,11 @@ PORT=5000
 MONGODB_URI=mongodb://localhost:27017/dood-db
 JWT_SECRET=your_jwt_secret_key_change_this_in_production
 JWT_EXPIRE=7d
-EMAIL_SERVICE=gmail
-EMAIL_USER=your_email@gmail.com
-EMAIL_PASSWORD=your_app_password
+EMAIL_USER=support@doodapp.io
+EMAIL_FROM=Dood <support@doodapp.io>
+EMAIL_FROM_NAME=Dood
+EMAIL_MAILBOX_ID=your_hostinger_mailbox_id
+EMAIL_MAIL_API_TOKEN=your_hostinger_mail_api_token
 FRONTEND_URL=http://localhost:3000
 NODE_ENV=development
 ```
@@ -1567,9 +1569,14 @@ Authorization: Bearer jwt_token_here
 - `MONGODB_URI` - MongoDB connection string
 - `JWT_SECRET` - Secret key for JWT tokens
 - `JWT_EXPIRE` - JWT token expiration time
-- `EMAIL_SERVICE` - Email service provider (gmail)
-- `EMAIL_USER` - Email address for sending emails
-- `EMAIL_PASSWORD` - Email password or app password
+- `EMAIL_USER` - From address used for outgoing mail (`support@doodapp.io`)
+- `EMAIL_FROM` - Optional From header for SMTP fallback
+- `EMAIL_FROM_NAME` - Display name shown on outgoing mail
+- `EMAIL_MAILBOX_ID` - Hostinger mailbox resource ID for `support@doodapp.io`
+- `EMAIL_MAIL_API_TOKEN` - Hostinger Mail API token used to send mail
+- `EMAIL_SERVICE` - Optional SMTP service fallback (gmail)
+- `EMAIL_HOST` - Optional SMTP host fallback
+- `EMAIL_PASSWORD` - Optional SMTP password fallback
 - `FRONTEND_URL` - Frontend URL for password reset link
 - `NODE_ENV` - Environment (development/production)
 

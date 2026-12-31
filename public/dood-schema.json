@@ -7,7 +7,14 @@
       "name": "Dood",
       "url": "https://dood.motivational.fun",
       "logo": "https://dood.motivational.fun/logo.png",
-      "email": "support@doodapp.io"
+      "email": "support@doodapp.io",
+      "telephone": "+919727059914",
+      "founder": {
+        "@type": "Organization",
+        "name": "Jarvis",
+        "url": "https://jarvisverse.co"
+      },
+      "sameAs": ["https://www.instagram.com/dood_app"]
     },
     {
       "@type": "WebSite",

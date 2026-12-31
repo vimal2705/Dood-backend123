@@ -23,10 +23,13 @@ const schemaJson = () =>
         url: SITE_URL,
         logo: `${SITE_URL}/logo.png`,
         email: "support@doodapp.io",
+        telephone: "+919727059914",
         founder: {
           "@type": "Organization",
           name: "Jarvis",
+          url: "https://jarvisverse.co",
         },
+        sameAs: ["https://www.instagram.com/dood_app"],
       },
       {
         "@type": "WebSite",
@@ -73,6 +76,7 @@ const sitemapXml = () => {
   const urls = [
     { loc: `${SITE_URL}/`, priority: "1.0", changefreq: "weekly" },
     { loc: `${SITE_URL}/privacy`, priority: "0.6", changefreq: "monthly" },
+    { loc: `${SITE_URL}/terms`, priority: "0.6", changefreq: "monthly" },
     { loc: `${SITE_URL}/support`, priority: "0.6", changefreq: "monthly" },
   ];
 

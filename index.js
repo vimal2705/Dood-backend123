@@ -135,7 +135,7 @@ app.use("/api/analytics", analyticsLimiter, analyticsRoutes);
 app.use("/api/routines", routineRoutes);
 app.use("/api/early-access", earlyAccessRoutes);
 
-const { privacyHtml, supportHtml } = require("./utils/privacyPolicy");
+const { privacyHtml, supportHtml, termsHtml } = require("./utils/privacyPolicy");
 
 app.get("/robots.txt", (_req, res) => {
   res.set("Content-Type", "text/plain; charset=utf-8");
@@ -162,6 +162,10 @@ app.get(/^\/(google[a-zA-Z0-9_-]+\.html)$/, (req, res) => {
 app.get(["/privacy", "/privacy-policy"], (_req, res) => {
   res.set("Content-Type", "text/html; charset=utf-8");
   res.status(200).send(privacyHtml());
+});
+app.get(["/terms", "/terms-of-service"], (_req, res) => {
+  res.set("Content-Type", "text/html; charset=utf-8");
+  res.status(200).send(termsHtml());
 });
 app.get(["/support", "/help"], (_req, res) => {
   res.set("Content-Type", "text/html; charset=utf-8");
